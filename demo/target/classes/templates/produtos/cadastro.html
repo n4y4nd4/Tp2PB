@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<body>
+    <div class="container mt-5">
+        <h1 class="mb-4" th:text="${titulo}">Cadastro de Produto</h1>
+        <a th:href="@{/produtos}" class="btn btn-secondary mb-3">Voltar para a Lista</a>
+
+        <form th:action="@{/produtos}" method="post" class="needs-validation" novalidate>
+            <div class="mb-3">
+                <label for="nome" class="form-label">Nome do Produto:</label>
+                <input type="text" class="form-control" id="nome" name="nome" required minlength="1" maxlength="50">
+                <div class="invalid-feedback">O nome é obrigatório.</div>
+            </div>
+
+            <div class="mb-3">
+                <label for="preco" class="form-label">Preço (R$):</label>
+                <input type="text" class="form-control" id="preco" name="preco" required pattern="[0-9]+([,\.][0-9]{1,2})?" placeholder="Ex: 99.90">
+                <div class="invalid-feedback">O preço é obrigatório e deve ser numérico (ex: 99.90).</div>
+            </div>
+
+            <button type="submit" class="btn btn-success" id="btn-salvar">Salvar Produto</button>
+        </form>
+    </div>
+</body>
+</html>

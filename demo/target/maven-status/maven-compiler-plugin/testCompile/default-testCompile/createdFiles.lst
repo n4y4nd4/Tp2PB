@@ -1,0 +1,5 @@
+com\example\selenium\EdicaoPage.class
+com\example\selenium\CadastroPage.class
+com\example\GerenciadorDeProdutosTest.class
+com\example\selenium\ListaPage.class
+com\example\selenium\ProdutoWebTest.class

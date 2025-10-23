@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    </head>
+<body class="bg-light">
+    <div class="container mt-5">
+        <h1 class="mb-4">Lista de Produtos</h1>
+        <a th:href="@{/produtos/novo}" class="btn btn-primary mb-3" id="btn-novo-produto">+ Novo Produto</a>
+
+        <div th:if="${produtos.isEmpty()}" class="alert alert-info" id="msg-vazio">Nenhum produto cadastrado.</div>
+        
+        <table th:unless="${produtos.isEmpty()}" class="table table-striped" id="tabela-produtos">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nome</th>
+                    <th>Preço (R$)</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="p : ${produtos}" th:id="'produto-row-' + ${p.id}">
+                    <td th:text="${p.id}" class="produto-id"></td>
+                    <td th:text="${p.nome}" class="produto-nome"></td>
+                    <td th:text="${#numbers.formatDecimal(p.preco, 1, 'POINT', 2, 'COMMA')}" class="produto-preco"></td>
+                    <td>
+                        <a th:href="@{/produtos/editar/} + ${p.id}" class="btn btn-sm btn-warning me-2 btn-editar">Editar</a>
+                        
+                        <form th:action="@{/produtos/deletar}" method="post" style="display:inline;" onsubmit="return confirm('Confirmar exclusão?');">
+                            <input type="hidden" name="id" th:value="${p.id}" class="input-id-deletar"/>
+                            <button type="submit" class="btn btn-sm btn-danger btn-remover">Remover</button>
+                        </form>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

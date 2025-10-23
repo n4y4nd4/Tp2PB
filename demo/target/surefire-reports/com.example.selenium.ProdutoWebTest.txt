@@ -1,0 +1,31 @@
+-------------------------------------------------------------------------------
+Test set: com.example.selenium.ProdutoWebTest
+-------------------------------------------------------------------------------
+Tests run: 5, Failures: 0, Errors: 3, Skipped: 0, Time elapsed: 66.59 s <<< FAILURE! -- in com.example.selenium.ProdutoWebTest
+com.example.selenium.ProdutoWebTest.testEdicaoComPrecoInvalido -- Time elapsed: 18.14 s <<< ERROR!
+java.lang.RuntimeException: Falha de Sincronização: Produto com id 1 não encontrado após espera explícita.
+	at com.example.selenium.ListaPage.esperarLinhaDoProduto(ListaPage.java:45)
+	at com.example.selenium.ListaPage.clicarBotaoEditar(ListaPage.java:57)
+	at com.example.selenium.ProdutoWebTest.testEdicaoComPrecoInvalido(ProdutoWebTest.java:120)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+
+com.example.selenium.ProdutoWebTest.testFluxoCompletoDeEdicao -- Time elapsed: 18.11 s <<< ERROR!
+java.lang.RuntimeException: Falha de Sincronização: Produto com id 1 não encontrado após espera explícita.
+	at com.example.selenium.ListaPage.esperarLinhaDoProduto(ListaPage.java:45)
+	at com.example.selenium.ListaPage.clicarBotaoEditar(ListaPage.java:57)
+	at com.example.selenium.ProdutoWebTest.testFluxoCompletoDeEdicao(ProdutoWebTest.java:92)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+
+com.example.selenium.ProdutoWebTest.testZ_RemocaoDeProduto -- Time elapsed: 18.19 s <<< ERROR!
+java.lang.RuntimeException: Falha de Sincronização: Produto com id 1 não encontrado após espera explícita.
+	at com.example.selenium.ListaPage.esperarLinhaDoProduto(ListaPage.java:45)
+	at com.example.selenium.ListaPage.removerProduto(ListaPage.java:51)
+	at com.example.selenium.ProdutoWebTest.testZ_RemocaoDeProduto(ProdutoWebTest.java:146)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+
