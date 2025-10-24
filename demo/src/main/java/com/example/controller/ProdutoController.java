@@ -1,10 +1,12 @@
 package com.example.controller;
 
-import com.example.GerenciadorDeProdutos;
-import com.example.Produto;
-import io.javalin.http.Context;
 import java.math.BigDecimal;
 import java.util.Map;
+
+import com.example.GerenciadorDeProdutos;
+import com.example.Produto;
+
+import io.javalin.http.Context;
 
 public class ProdutoController {
 
@@ -14,17 +16,14 @@ public class ProdutoController {
         this.service = service;
     }
 
-    // GET /produtos - Lista (Read)
     public void listar(Context ctx) {
         ctx.render("produtos/lista.html", Map.of("produtos", service.listarTodos())); 
     }
     
-    // GET /produtos/novo - Exibe o Formulário de Cadastro
     public void exibirFormularioCadastro(Context ctx) {
         ctx.render("produtos/cadastro.html", Map.of("titulo", "Novo Produto"));
     }
 
-    // GET /produtos/editar/:id - Exibe o Formulário de Edição
     public void exibirFormularioEdicao(Context ctx) {
         int id = Integer.parseInt(ctx.pathParam("id"));
         Produto produto = service.buscarPorId(id);
@@ -35,7 +34,6 @@ public class ProdutoController {
         }
     }
 
-    // POST /produtos - Cadastro (Create)
     public void cadastrar(Context ctx) {
         try {
             String nome = ctx.formParam("nome");
@@ -44,12 +42,11 @@ public class ProdutoController {
             service.adicionar(nome, preco);
             ctx.redirect("/produtos");
             
-        } catch (Exception e) { // Captura exceções de NumberFormat e IllegalArgument
+        } catch (Exception e) { 
             ctx.status(400).render("erro.html", Map.of("mensagem", "Erro ao cadastrar: " + e.getMessage()));
         }
     }
     
-    // POST /produtos/atualizar - Atualização (Update)
     public void atualizar(Context ctx) {
         try {
             int id = Integer.parseInt(ctx.formParam("id"));
@@ -64,7 +61,6 @@ public class ProdutoController {
         }
     }
     
-    // POST /produtos/deletar - Remoção (Delete)
     public void deletar(Context ctx) {
         try {
             int id = Integer.parseInt(ctx.formParam("id")); 

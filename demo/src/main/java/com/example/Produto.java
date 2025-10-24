@@ -17,7 +17,6 @@ public final class Produto {
             throw new IllegalArgumentException("Nome do produto não pode ser vazio.");
         }
         
-        // CORREÇÃO: Deve ser menor ou igual a ZERO (<= 0)
         if (preco == null || preco.compareTo(BigDecimal.ZERO) <= 0) { 
             throw new IllegalArgumentException("Preço não pode ser nulo, negativo ou zero.");
         }

@@ -12,7 +12,6 @@ public class ListaPage {
     private final WebDriver driver;
     private final String url = "http://localhost:7000/produtos";
 
-    // Mapeamento dos elementos (apenas para referência)
     private final By btnNovoProduto = By.id("btn-novo-produto");
     private final By produtoRowSelector = By.xpath("//tr[contains(@id, 'produto-row-')]");
     
@@ -32,21 +31,17 @@ public class ListaPage {
         return driver.findElements(produtoRowSelector).size();
     }
 
-    // MÉTODO AJUSTADO: Espera Explícita de 15 segundos para o elemento aparecer
     private WebElement esperarLinhaDoProduto(int id) {
-        // AUMENTADO PARA 15 SEGUNDOS: Último recurso de sincronização
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(15)); 
         By locator = By.id("produto-row-" + id);
         
         try {
             return wait.until(ExpectedConditions.visibilityOfElementLocated(locator));
         } catch (Exception e) {
-            // Se o elemento não aparecer após 15 segundos, lança um erro claro
             throw new RuntimeException("Falha de Sincronização: Produto com id " + id + " não encontrado após espera explícita.");
         }
     }
 
-    // Os métodos abaixo usam o esperarLinhaDoProduto(id)
     public void removerProduto(int id) {
         WebElement linha = esperarLinhaDoProduto(id);
         linha.findElement(By.className("btn-remover")).click();
